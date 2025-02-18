@@ -61,7 +61,7 @@ with sudo privileges. Relay must be in the crontab root level to work correctly*
 
 ## Manual startup
 
-Use the following command. Be sure to replace the 12345 with the proper port.
+Use the following command. 
 
 ```bash
 /home/JackrabbitDLM/LaunchDLM
