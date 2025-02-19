@@ -80,15 +80,15 @@ Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning
    - **Erased**, data items erased in the last hour with the .Erase() function
    - **ExpiredData**. data items that were remove from expiration
    - **Expired**, locks that were freed from expiration
-   - **Get**, requests to get data
+   - **Get**, requests to get data processed over the last hour
    - **GetNF**, requests to get data, but is not found, eith through expiation of not initialized yet.
-   - **In**
-   - **Lock**
-   - **NotOwner**
-   - **Out**
-   - **PutNew**
-   - **PutUpdate**
-   - **Unlock**
+   - **In**, inbound requests processed over the last hour
+   - **Lock**, lock requests processed over the last hour
+   - **NotOwner**, requests that failed because the lock was owned by another process
+   - **Out**, outbound requests processed over the last hour
+   - **PutNew**, new data items added to the DLM
+   - **PutUpdate**, data items that had their contents updated.
+   - **Unlock**, unlock requests processed over the last hour
 
 ```TXT
 2025-02-19 18:13:14.843674 Jackrabbit DLM 0.0.0.0.125
