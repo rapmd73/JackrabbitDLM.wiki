@@ -74,14 +74,14 @@ A shell script orchestrates the execution of multiple fighters, each running ind
 
 Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning of each item:
 
-   - **AIn**
-   - **ALock**
-   - **AOut**
-   - **Erased**
-   - **ExpiredData**
-   - **Expired**
-   - ***Get**
-   - **GetNF**
+   - **AIn**, active (current) incoming requests
+   - **ALock**, active (current) locks 
+   - **AOut**, active outbound (current) requests
+   - **Erased**, data items erased in the last hour with the .Erase() function
+   - **ExpiredData**. data items that were remove from expiration
+   - **Expired**, locks that were freed from expiration
+   - **Get**, requests to get data
+   - **GetNF**, requests to get data, but is not found, eith through expiation of not initialized yet.
    - **In**
    - **Lock**
    - **NotOwner**
