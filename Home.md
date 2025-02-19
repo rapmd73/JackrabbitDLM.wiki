@@ -81,7 +81,7 @@ Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning
    - **ExpiredData**
    - **Expired**
    - ***Get**
-   -- **GetNF**
+   - **GetNF**
    - **In**
    - **Lock**
    - **NotOwner**
