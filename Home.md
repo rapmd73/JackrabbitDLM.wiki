@@ -89,6 +89,7 @@ Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning
    - **PutNew**, Counts new data items added during that timeframe.
    - **PutUpdate**, Tracks updates made to existing data items stored in JackrabbitDLM over an hour.
    - **Unlock**, Captures all unlock requests processed during that hour.
+   - **UnlockNF**, This metric captures requests to unlock a resource, but the resource is not currently being tracked.
 
 ```TXT
 2025-02-19 18:13:14.843674 Jackrabbit DLM 0.0.0.0.125
