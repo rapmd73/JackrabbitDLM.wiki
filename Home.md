@@ -74,21 +74,21 @@ A shell script orchestrates the execution of multiple fighters, each running ind
 
 Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning of each item:
 
-   - **AIn**, active (current) incoming requests (real time snapshot)
-   - **ALock**, active (current) locks (real time snapshot)
-   - **AOut**, active outbound (current) requests (real time snapshot)
-   - **Erased**, data items erased in the last hour with the .Erase() function
-   - **ExpiredData**. data items that were remove from expiration
-   - **Expired**, locks that were freed from expiration
-   - **Get**, requests to get data processed over the last hour
-   - **GetNF**, requests to get data, but is not found, eith through expiation of not initialized yet.
-   - **In**, inbound requests processed over the last hour
-   - **Lock**, lock requests processed over the last hour
-   - **NotOwner**, requests that failed because the lock was owned by another process
-   - **Out**, outbound requests processed over the last hour
-   - **PutNew**, new data items added to the DLM
-   - **PutUpdate**, data items that had their contents updated.
-   - **Unlock**, unlock requests processed over the last hour
+   - **AIn**, This captures the count of active incoming requests currently being processed, providing a real-time snapshot of system activity.
+   - **ALock**, This reflects the number of active locks currently held within JackrabbitDLM, indicating resource utilization.
+   - **AOut**, This counts active outbound requests that have been initiated but not yet completed, helping assess pending responses.
+   - **Erased**, Tracks data items erased using the .Erase() function, highlighting data management practices.
+   - **ExpiredData**. Indicates how many data items were removed due to expiration policies during that hour.
+   - **Expired**, This tracks the number of locks that were freed due to expiration, indicating how many resources became available again after their designated time limit was reached. 
+   - **Get**, Counts all requests made to retrieve stored data within an hour.
+   - **GetNF**, Reflects instances where Get requests were unsuccessful due to missing or uninitialized data.
+   - **In**, Captures total inbound requests processed over an hour, giving an overview of overall system activity.
+   - **Lock**, Tracks all lock requests processed in the last hour, indicating client attempts to secure resources through locking mechanisms.
+   - **NotOwner**, Shows failed attempts where access was denied because another process owned the lock.
+   - **Out**, Captures total outbound responses during that hour.
+   - **PutNew**, Counts new data items added during that timeframe.
+   - **PutUpdate**, Tracks updates made to existing data items stored in JackrabbitDLM over an hour.
+   - **Unlock**, Captures all unlock requests processed during that hour.
 
 ```TXT
 2025-02-19 18:13:14.843674 Jackrabbit DLM 0.0.0.0.125
