@@ -70,7 +70,7 @@ The simulation launches multiple **Locker** instances—one per fighter—where 
 
 A shell script orchestrates the execution of multiple fighters, each running independently to maximize stress on the DLM. The number of fighters and the mode of operation are passed as parameters, allowing for dynamic test configurations. Performance metrics are collected, including the number of successful and failed lock attempts, read and write operations, and the contention rate—the percentage of failed attempts over total lock requests. The program logs these results along with execution time and process ID, providing valuable insights into the DLM’s efficiency and stability under high-demand conditions. This simulation serves as both a usage demonstration and a testbed for evaluating JackrabbitDLM’s ability to handle concurrent operations at scale.
 
-## Operation Statistics and logging
+## Operational Statistics and logging
 
 Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning of each item:
 
