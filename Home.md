@@ -18,7 +18,7 @@ Access control is the responsibility of the user's firewall. JackrabbitDLM does 
 ## How It Works
 
 1. **Listening for Requests:** The daemon listens on a specified port for incoming JSON-formatted requests.
-1. **Processing Payloads:** Each request contains an action (Lock, Unlock, Get, Put, Erase) and relevant parameters such as ID, FileName, and Expiry.
+1. **Processing Payloads:** Each request contains an action (Lock, Unlock, Get, Put, Erase) and relevant parameters such as ID, FileName, and Expire.
 1. **Lock Management:** 
    - New locks are assigned to the requesting ID.
    - Expired locks are reset and reassigned.
