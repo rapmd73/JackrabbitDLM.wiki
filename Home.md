@@ -6,7 +6,7 @@ JackrabbitDLM is a Distributed Lock Manager (DLM) designed to manage locks and t
 
 ## Load Testing/Chart Statistics
 
-![Jackrabbit DLM Statistics](DLMstats.png)
+![Jackrabbit DLM Statistics](/DLMstats.png)
 
 ## Security and Access Control
 
