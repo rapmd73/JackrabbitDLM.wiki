@@ -1,4 +1,4 @@
-# JackrabbitDLM Wiki
+# JackrabbitDLM: High-Performance Lightweight Distributed Lock Manager
 
 ## Introduction
 
