@@ -85,7 +85,7 @@ For Jackrabbit DLM to auto start after a reboot, the following line needs to be 
 
 ## Manual startup
 
-Use the following command. Be sure to replace the 12345 with the proper port.
+Use the following command. 
 
 ```bash
 /home/JackrabbitDLM/LaunchDLM
