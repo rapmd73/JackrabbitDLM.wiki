@@ -51,9 +51,7 @@ Nothing really needs to be configured unless you want to change the default port
 
 ## Reboot startup
 
-For Jackrabbit DLM to auto start after a reboot, the following line needs to be added
-to your crontab. **It is absolutely critical that you are root user or run crontab
-with sudo privileges. Relay must be in the crontab root level to work correctly**.
+For Jackrabbit DLM to auto start after a reboot, the following line needs to be added to your crontab **before** ANY software that relies on it.. **It is absolutely critical that you are root user or run crontab with sudo privileges. JackrabbitDLM must be in the crontab root level to work correctly**.
 
 ```crontab
 @reboot ( /home/JackrabbitDLM/LaunchDLM & ) > /dev/null 2>&1
