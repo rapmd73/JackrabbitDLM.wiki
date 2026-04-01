@@ -76,7 +76,7 @@ A shell script orchestrates the execution of multiple fighters, each running ind
 
 ## Reboot startup
 
-For Jackrabbit Relay to auto start after a reboot, the following line needs to be added to your crontab. 
+For Jackrabbit DLM to auto start after a reboot, the following line needs to be added to your crontab. 
 
 ```crontab
 @reboot ( /home/JackrabbitDLM/LaunchDLM & ) > /dev/null 2>&1
