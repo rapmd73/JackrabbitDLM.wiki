@@ -91,26 +91,40 @@ Use the following command. Be sure to replace the 12345 with the proper port.
 /home/JackrabbitDLM/LaunchDLM
 ```
 
-## Operational Statistics and logging
+## Operational Statistics and Logging
 
 Here is an example of hourly statistics logged by Jackrabbit DLM and the meaning of each item:
 
-   - **AIn**, This captures the count of active incoming requests currently being processed, providing a real-time snapshot of system activity.
-   - **ALock**, This reflects the number of active locks currently held within JackrabbitDLM, indicating resource utilization.
-   - **AOut**, This counts active outbound requests that have been initiated but not yet completed, helping assess pending responses.
-   - **Erased**, Tracks data items erased using the .Erase() function, highlighting data management practices.
-   - **ExpiredData**. Indicates how many data items were removed due to expiration policies during that hour.
-   - **Expired**, This tracks the number of locks that were freed due to expiration, indicating how many resources became available again after their designated time limit was reached. 
-   - **Get**, Counts all requests made to retrieve stored data within an hour.
-   - **GetNF**, Reflects instances where Get requests were unsuccessful due to missing or uninitialized data.
-   - **In**, Captures total inbound requests processed over an hour, giving an overview of overall system activity.
-   - **Lock**, Tracks all lock requests processed in the last hour, indicating client attempts to secure resources through locking mechanisms.
-   - **NotOwner**, Shows failed attempts where access was denied because another process owned the lock.
-   - **Out**, Captures total outbound responses during that hour.
-   - **PutNew**, Counts new data items added during that timeframe.
-   - **PutUpdate**, Tracks updates made to existing data items stored in JackrabbitDLM over an hour.
-   - **Unlock**, Captures all unlock requests processed during that hour.
-   - **UnlockNF**, This metric captures requests to unlock a resource, but the resource is not currently being tracked.
+| Statistic | Definition |
+|---|---|
+| `AData` | Counts the number of active data records currently stored in memory. |
+| `AIn` | Captures the number of file descriptors reported as ready for inbound activity during a select cycle. This is a snapshot of current inbound socket activity, not a total hourly count. |
+| `ALock` | Counts the number of active lock-only records currently being tracked in memory. |
+| `AOut` | Captures the number of file descriptors reported as ready for outbound activity during a select cycle. This is a snapshot of current outbound socket activity, not a total hourly count. |
+| `BadAction` | Counts requests where the `Action` value is not recognized as a supported command. |
+| `BadPayload` | Counts malformed or incomplete requests, including invalid JSON, missing required fields, or a `Put` request missing `DataStore`. |
+| `Corruption` | Counts erase requests against entries that exist but do not contain a valid `DataStore` field, indicating a corrupted data record. |
+| `DataIn` | Tracks the total volume of data received through `Put` requests, measured as the length of the `DataStore` string. |
+| `DataOut` | Tracks the total volume of data returned through successful `Get` requests, measured as the length of the `DataStore` string. |
+| `DataOverrun` | Counts requests dropped because the accumulated payload exceeded the configured maximum payload size. |
+| `EraseNF` | Counts erase requests for entries that were not found. |
+| `Erased` | Tracks data items erased using the `Erase` action. In code, erase sets the entry expiration to `0`, clears the stored data, and removes it during cleanup. |
+| `Expired` | Counts cases where a `Lock` request found an existing lock entry that had already expired and immediately reassigned it to the new requester. |
+| `ExpiredData` | Counts data records removed during cleanup because their expiration time was reached. |
+| `ExpiredLock` | Counts lock-only records removed during cleanup because their expiration time was reached. |
+| `ForcedGC` | Counts forced garbage collection events triggered after enough deleted data accumulated in memory. |
+| `Get` | Counts successful `Get` requests that returned a stored `DataStore` value. |
+| `GetNF` | Counts `Get` requests that could not return data because the item was missing or because no `DataStore` was present for that entry. |
+| `Idle` | Counts socket read exception events where the service performs garbage collection and then sleeps briefly. |
+| `In` | Counts total inbound socket events processed by the main loop. This includes new connections and readable client sockets. |
+| `Lock` | Counts successful new lock acquisitions, including locks created for new entries and locks acquired after an expired lock was reclaimed. |
+| `NotOwner` | Counts failed requests where the caller attempted to access, modify, unlock, or erase an entry owned by a different `ID`. |
+| `Out` | Counts total outbound socket events processed by the main loop. |
+| `PutNew` | Counts new data records created by `Put` requests. |
+| `PutUpdate` | Counts updates to existing data records by the current owner through `Put` requests. |
+| `Relock` | Counts cases where the current lock owner renews or extends an existing lock by issuing another `Lock` request with the same `ID`. |
+| `Unlock` | Counts successful unlock requests by the current lock owner for an active lock entry. |
+| `UnlockNF` | Counts unlock requests for entries that were not found. |
 
 ```TXT
 2025-02-19 18:13:14.843674 Jackrabbit DLM 0.0.0.0.125
