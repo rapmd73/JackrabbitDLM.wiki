@@ -48,10 +48,7 @@ In Redis or a Database, if a developer forgets to set a timeout, a lock can stay
 ### 3. Purpose-Built IPC (Inter-Process Communication)
 Unlike a standard message queue, Jackrabbit DLM allows one process to "own" a resource while others check its status. You can store a small status string (like "Processing Step 2") directly with the lock. This combines communication and coordination into one simple tool.
 
-### 4. Built-in Privacy and Cleanliness
-In many systems, someone with access to the server can read your lock names and data payloads in plain text. **Jackrabbit DLM never stores protocol data in plain text.** It also encodes filenames on the disk. This reduces casual exposure of your business logic or asset names to anyone browsing the server logs or storage directories.
-
-### 5. Extreme Efficiency for High-Volume Work
+### 4. Extreme Efficiency for High-Volume Work
 Handling **50,000 transactions per second** means Jackrabbit DLM can sit at the center of a busy trading system, an automation farm, or a large-scale job processor without becoming a bottleneck. It delivers this speed with a much smaller memory footprint than a full database or a clustered coordination platform.
 
 ### Summary for Decision Makers
