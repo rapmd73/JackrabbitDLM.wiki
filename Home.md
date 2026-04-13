@@ -10,7 +10,23 @@ JackrabbitDLM is a Distributed Lock Manager (DLM) designed to manage locks and t
 
 ## Security and Access Control
 
-Access control is the responsibility of the user's firewall. JackrabbitDLM does not provide authentication or access restrictions, and Python is NOT a substitution for proper system security. Users must ensure that their firewall and network configurations restrict access to authorized clients only. It is crucial to implement proper security measures to prevent unauthorized access to the service.
+Security always starts with the firewall. It is the first and foremost part of every discussion. Jackrabbit DLM is not a security program; it is a lock manager and a key-value store. It offers lightweight examples of what can be done to ensure plain text is never seen over a network, but it is not designed to be infallible. It is designed with the real-world considerations of security in mind.
+
+In academia, the higher the security, the better. In the real world, that has consequences and costs. Real-world framing is different. Security is the amount of effort and cost of the programmer versus the actual value of the data versus the actual effort an attacker needs to put in to steal it.
+
+While it may seem counterproductive, the end result is very simple. The more layers of security you add to something, the more expensive and slower it becomes. Real security at the business level is about finding the balance between those three metrics. 
+
+Nothing is ever unbreakable. In a real business world, that single thought drives practical security measures. Everything is breakable; it is just a matter of how much effort is required versus what the data is worth. That is the whole point of security. From the standpoint of a programmer, my job is to take as little effort as possible, lowering the cost to the business paying me, to provide as much value as possible to protect the data.
+
+Lock managers often keep locks anywhere from a few milliseconds to a few minutes. Having military-grade encryption that would take several seconds to process that kind of lock is extremely problematic in a vast number of situations. 
+
+The data store is the most at risk, and this program already has mechanisms where the end user can compress, encrypt, or reshape their data in any way they imagine before it is transmitted to the DLM. From the standpoint of Jackrabbit DLM, it has no idea what that data is or how to access it, creating a zero-trust environment.
+
+It is not security, at least not in an academic context, but it is security in the context of whether or not an attacker is going to spend the effort (money, equipment costs, risk of jail time) to go through the practice of trying to get in the middle or hack this type of system. 
+
+Anybody running this software can easily change the alphabet or the decoder. That is the point. I am not trying to defend a military base; I am simply adding enough of a headache that the value of the data simply isn't worth the attack. 
+
+You can, with minimal effort, add any level of encryption or obfuscation to your own system. I encourage it simply because you become one less vulnerable system on the planet. The easiest way is simply changing the alphabet. Even if you swap letters or put it in reverse, two systems become different instantly. The best security isn't always the most expensive.
 
 ## Features
 
