@@ -14,7 +14,7 @@
 | **Data Privacy** | **Encoded transport & filenames** | Plain text (Easily readable) | Plain text (Unless encrypted) | Plain text (By default) | Plain text (By default) |
 | **State Handling** | **Locks + Temporary Shared Data** | Files only (No logic) | Rows (Schema dependent) | Keys and Values | Hierarchical nodes or KV pairs |
 | **Self-Healing** | **Automatic (Design-enforced)** | No (Orphaned locks stay) | No (Stale claims stay) | Conditional (If TTL is set) | Yes (Session/Lease based) |
-| **Throughput (TPS)** | **High (50,000+ per second)** | Very Low | Low to Moderate | Very High | Moderate to High |
+| **Throughput (TPS)** | **High (5,000+ per second)** | Very Low | Low to Moderate | Very High | Moderate to High |
 | **Operational Effort** | **Minimal (Single service)** | None (Until it breaks) | Moderate (DB maintenance) | Moderate (Instance management) | Very High (Cluster maintenance) |
 | **Scale Target** | **Dozens of hosts / 1,000s of processes** | Single machine only | Centralized apps | General purpose scaling | Global/Enterprise infrastructure |
 | **Data Integrity** | **Owner-only updates & erasures** | Weak (Anyone can delete) | Strong (Transaction based) | App-level management | Strong (Consensus based) |
@@ -32,7 +32,7 @@ In Redis or a Database, if a developer forgets to set a timeout, a lock can stay
 Unlike a standard message queue, Jackrabbit DLM allows one process to "own" a resource while others check its status. You can store a small status string (like "Processing Step 2") directly with the lock. This combines communication and coordination into one simple tool.
 
 ### 4. Extreme Efficiency for High-Volume Work
-Handling **50,000 transactions per second** means Jackrabbit DLM can sit at the center of a busy trading system, an automation farm, or a large-scale job processor without becoming a bottleneck. It delivers this speed with a much smaller memory footprint than a full database or a clustered coordination platform.
+Handling **5,000 transactions per second** means Jackrabbit DLM can sit at the center of a busy trading system, an automation farm, or a large-scale job processor without becoming a bottleneck. It delivers this speed with a much smaller memory footprint than a full database or a clustered coordination platform.
 
 ### Summary for Decision Makers
 *   **Use Jackrabbit DLM** if you need a fast, self-healing, multi-machine coordinator that handles locks and temporary state without the massive operational headache of a clustered platform.
