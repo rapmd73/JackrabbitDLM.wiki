@@ -6,6 +6,8 @@ JackrabbitDLM is a Distributed Lock Manager (DLM) designed to manage locks and t
 
 ## Load Testing/Chart Statistics
 
+This chart is generated from the hourly statistics in JackrabbitDLM.log. Each line in the log produces the data points you see here, plotted logarithmically to show the full range of activity. The statistics reference table below defines every field.
+
 ![Jackrabbit DLM Statistics](https://github.com/rapmd73/JackrabbitDLM/raw/main/DLMstats.png)
 
 ## Security and Access Control
